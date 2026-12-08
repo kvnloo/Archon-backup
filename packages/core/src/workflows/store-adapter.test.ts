@@ -119,6 +119,12 @@ const codexCredentialEnv = await import('../../../providers/src/codex/credential
 const { processScopedProviderSettings } = await import(
   '../../../providers/src/maintained-descriptors'
 );
+const { descriptorRegistration } = await import('../../../providers/src/descriptor-registration');
+const { descriptor: piDescriptor } = await import('../../../providers/src/community/pi/descriptor');
+// Delivery asks the registry which credentials Pi consumes; the real spec answers.
+const piCredentials = descriptorRegistration(piDescriptor, () => {
+  throw new Error('these tests never instantiate Pi');
+}).credentials;
 mock.module('@archon/providers', () => ({
   processScopedProviderSettings,
   CODEX_CREDENTIAL_ENV: codexCredentialEnv.CODEX_CREDENTIAL_ENV,
@@ -127,11 +133,10 @@ mock.module('@archon/providers', () => ({
   normalizeCredentialVendor: credentialCatalog.normalizeCredentialVendor,
   getAgentProvider: mock(() => ({})),
   getRegisteredProviders: mock(() => []),
-  getRegistration: mock(
-    (): { parseConfig: (raw: Record<string, unknown>) => Record<string, unknown> } => ({
-      parseConfig: (raw: Record<string, unknown>): Record<string, unknown> => raw,
-    })
-  ),
+  getRegistration: mock((provider: string) => ({
+    parseConfig: (raw: Record<string, unknown>): Record<string, unknown> => raw,
+    ...(provider === 'pi' ? { credentials: piCredentials } : {}),
+  })),
   parseProviderRunModel: mock((_provider: string, model: string): string => model),
   isRegisteredProvider: mock((): boolean => false),
   InvalidProviderRunConfigError: class InvalidProviderRunConfigError extends Error {},
@@ -286,7 +291,7 @@ describe('createWorkflowDeps', () => {
     test('getUserProviderEnv refuses delivery when list query throws', async () => {
       mockStoredProviderCredentials.mockRejectedValueOnce(new Error('db gone'));
       const deps = createWorkflowDeps();
-      await expect(deps.getUserProviderEnv?.('u-1', '/tmp/art', ['openai'], [])).rejects.toThrow(
+      await expect(deps.getUserProviderEnv?.('u-1', ['pi'], ['openai'], [])).rejects.toThrow(
         'db gone'
       );
     });
@@ -299,11 +304,11 @@ describe('createWorkflowDeps', () => {
     test('getUserProviderEnv is additive: unconnected user gets empty env (no ambient scrub)', async () => {
       mockStoredProviderCredentials.mockResolvedValue([]);
       const deps = createWorkflowDeps();
-      const result = await deps.getUserProviderEnv?.('u-unconnected', '/tmp/art', ['openai'], []);
-      expect(result).toEqual({ env: {}, files: [], protectedValues: [] });
+      const result = await deps.getUserProviderEnv?.('u-unconnected', ['pi'], ['openai'], []);
+      expect(result).toEqual({ env: {}, requestCredentials: {}, protectedValues: [] });
     });
 
-    test('getUserProviderEnv aggregates env from multiple providers', async () => {
+    test('getUserProviderEnv hands a Pi run every connected credential as request data', async () => {
       mockStoredProviderCredentials.mockResolvedValue([
         { provider: 'openrouter', cred: { kind: 'api_key', apiKey: 'or-k' } },
         { provider: 'google', cred: { kind: 'api_key', apiKey: 'g-k' } },
@@ -311,11 +316,17 @@ describe('createWorkflowDeps', () => {
       const deps = createWorkflowDeps();
       const result = await deps.getUserProviderEnv?.(
         'u-1',
-        '/tmp/art',
+        ['pi'],
         ['openrouter', 'google', 'openai'],
         []
       );
-      expect(result?.env).toMatchObject({ OPENROUTER_API_KEY: 'or-k', GEMINI_API_KEY: 'g-k' });
+      expect(result?.env).toEqual({});
+      expect(result?.requestCredentials).toEqual({
+        pi: [
+          { vendor: 'openrouter', kind: 'api_key', key: 'or-k' },
+          { vendor: 'google', kind: 'api_key', key: 'g-k' },
+        ],
+      });
       expect(result?.protectedValues).toEqual(['or-k', 'g-k']);
     });
 
@@ -342,7 +353,7 @@ describe('createWorkflowDeps', () => {
       const deps = createWorkflowDeps();
       const result = await deps.getUserProviderEnv?.(
         'u-1',
-        '/tmp/art',
+        ['pi'],
         ['openrouter', 'google', 'openai'],
         []
       );
@@ -357,6 +368,15 @@ describe('createWorkflowDeps', () => {
       expect(result?.protectedValues).not.toContain('company.ghe.com');
       expect(result?.protectedValues).not.toContain('claude-sonnet-4');
       expect(result?.protectedValues).not.toContain('gpt-5');
+      // A Pi node reads the subscription as request data; nothing is env or a file.
+      expect(result?.env).toEqual({});
+      expect(result?.requestCredentials.pi).toMatchObject([
+        {
+          vendor: 'openai',
+          kind: 'oauth',
+          grant: { access: 'access-token', refresh: 'refresh-token' },
+        },
+      ]);
     });
   });
 });
@@ -371,14 +391,11 @@ describe('required workflow credential delivery', () => {
       { provider: 'anthropic', cred: { kind: 'api_key', apiKey: 'canonical' } },
       { provider: 'openai', cred: { kind: 'api_key', apiKey: 'unused-dead' } },
     ]);
-    const result = await createWorkflowDeps().getUserProviderEnv?.(
-      'u',
-      '/tmp/art',
-      ['anthropic'],
-      []
-    );
+    const result = await createWorkflowDeps().getUserProviderEnv?.('u', ['pi'], ['anthropic'], []);
     expect(decrypt.mock.calls).toEqual([['u', 'anthropic']]);
-    expect(result?.env.ANTHROPIC_API_KEY).toBe('canonical');
+    expect(result?.requestCredentials.pi).toEqual([
+      { vendor: 'anthropic', kind: 'api_key', key: 'canonical' },
+    ]);
     expect(result?.protectedValues).not.toContain('unused-dead');
   });
 
@@ -406,7 +423,7 @@ describe('required workflow credential delivery', () => {
     expect(await stored?.getStatus()).toMatchObject({ state: 'usable' });
     mockStoredProviderCredentials.mockResolvedValue([]);
     await expect(
-      deps.getUserProviderEnv?.('u', '/tmp/art', ['anthropic'], ['anthropic'])
+      deps.getUserProviderEnv?.('u', ['pi'], ['anthropic'], ['anthropic'])
     ).rejects.toMatchObject({
       vendor: 'anthropic',
       status: { state: 'not_connected', source: 'archon' },
@@ -423,7 +440,7 @@ describe('required workflow credential delivery', () => {
       source: 'archon',
     });
     await expect(
-      createWorkflowDeps().getUserProviderEnv?.('u', '/tmp/art', ['anthropic'], ['anthropic'])
+      createWorkflowDeps().getUserProviderEnv?.('u', ['pi'], ['anthropic'], ['anthropic'])
     ).rejects.toMatchObject({
       vendor: 'anthropic',
       status: { state: 'not_connected', source: 'archon' },
@@ -440,7 +457,7 @@ describe('required workflow credential delivery', () => {
       source: 'archon',
       evidence: 'cannot read',
     });
-    const attempt = createWorkflowDeps().getUserProviderEnv?.('u', '/tmp/art', ['anthropic'], []);
+    const attempt = createWorkflowDeps().getUserProviderEnv?.('u', ['pi'], ['anthropic'], []);
     await expect(attempt).rejects.toMatchObject({
       vendor: 'anthropic',
       status: { state: 'unusable', evidence: 'cannot read' },
