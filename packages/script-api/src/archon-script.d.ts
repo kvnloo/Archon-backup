@@ -2665,6 +2665,11 @@ declare module 'archon:script' {
         readonly commit: string;
         readonly ref: string;
       } | null;
+      readonly handOffIncomplete?: ReadonlyArray<{
+        readonly file: string;
+        readonly reason: string;
+        readonly fix: string;
+      }>;
     }>;
     readonly queued: ReadonlyArray<{
       readonly requestId: string;
@@ -3698,6 +3703,11 @@ declare module 'archon:script' {
           readonly commit: string;
           readonly ref: string;
         } | null;
+        readonly handOffIncomplete?: ReadonlyArray<{
+          readonly file: string;
+          readonly reason: string;
+          readonly fix: string;
+        }>;
       }>;
       readonly queued: ReadonlyArray<{
         readonly requestId: string;
