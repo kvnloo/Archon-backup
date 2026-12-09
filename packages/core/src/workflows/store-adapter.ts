@@ -637,7 +637,7 @@ export function createWorkflowDeps(
               ? { kind: row.kind, getStatus: () => getStoredCredentialStatus(userId, row.provider) }
               : undefined;
           },
-          getUserProviderEnv: async (
+          getUserProviderCredentials: async (
             userId: string,
             destinations: readonly string[],
             vendors: readonly string[],
