@@ -8452,6 +8452,11 @@ export interface components {
               /** @enum {string} */
               origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
             };
+            binding?: {
+              file: string;
+              reason: string;
+              fix: string;
+            };
           }[];
           handOffIncomplete?: {
             file: string;
@@ -8550,6 +8555,11 @@ export interface components {
               waitingFor?: 'preparation' | 'capacity' | 'asks' | 'waits';
               itemKey?: string;
               requestId?: string;
+            };
+            binding?: {
+              file: string;
+              reason: string;
+              fix: string;
             };
             reasonText: string;
             causedBy?: {
@@ -9139,6 +9149,11 @@ export interface components {
                 /** @enum {string} */
                 origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
               };
+              binding?: {
+                file: string;
+                reason: string;
+                fix: string;
+              };
             }[];
             handOffIncomplete?: {
               file: string;
@@ -9237,6 +9252,11 @@ export interface components {
                 waitingFor?: 'preparation' | 'capacity' | 'asks' | 'waits';
                 itemKey?: string;
                 requestId?: string;
+              };
+              binding?: {
+                file: string;
+                reason: string;
+                fix: string;
               };
               reasonText: string;
               causedBy?: {
@@ -10134,6 +10154,11 @@ export interface components {
                 /** @enum {string} */
                 origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
               };
+              binding?: {
+                file: string;
+                reason: string;
+                fix: string;
+              };
             }[];
             handOffIncomplete?: {
               file: string;
@@ -10232,6 +10257,11 @@ export interface components {
                 waitingFor?: 'preparation' | 'capacity' | 'asks' | 'waits';
                 itemKey?: string;
                 requestId?: string;
+              };
+              binding?: {
+                file: string;
+                reason: string;
+                fix: string;
               };
               reasonText: string;
               causedBy?: {
@@ -11570,6 +11600,11 @@ export interface components {
                 /** @enum {string} */
                 origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
               };
+              binding?: {
+                file: string;
+                reason: string;
+                fix: string;
+              };
             }[];
             handOffIncomplete?: {
               file: string;
@@ -11668,6 +11703,11 @@ export interface components {
                 waitingFor?: 'preparation' | 'capacity' | 'asks' | 'waits';
                 itemKey?: string;
                 requestId?: string;
+              };
+              binding?: {
+                file: string;
+                reason: string;
+                fix: string;
               };
               reasonText: string;
               causedBy?: {
@@ -12668,6 +12708,11 @@ export interface components {
                     /** @enum {string} */
                     origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
                   };
+                  binding?: {
+                    file: string;
+                    reason: string;
+                    fix: string;
+                  };
                 }[];
                 handOffIncomplete?: {
                   file: string;
@@ -12766,6 +12811,11 @@ export interface components {
                     waitingFor?: 'preparation' | 'capacity' | 'asks' | 'waits';
                     itemKey?: string;
                     requestId?: string;
+                  };
+                  binding?: {
+                    file: string;
+                    reason: string;
+                    fix: string;
                   };
                   reasonText: string;
                   causedBy?: {
