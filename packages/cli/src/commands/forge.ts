@@ -4,7 +4,7 @@ import {
   readForgeBlock,
 } from '@archon/core/config/config-file';
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+
 import { discoverPlugins, type PluginDiscovery, type SourcePlugin } from '@archon/forge/discovery';
 import {
   ForgeConfigError,
@@ -28,6 +28,7 @@ import {
   type CliForgeResponse,
 } from '@archon/forge';
 import { z } from '@hono/zod-openapi';
+import { readDataFile } from '../utils/data-file';
 import { writeJsonLine } from '../utils/stdout';
 import type { recordRunChange, recordRunMerge, RunMergeFacts } from './forge-merge-record';
 
@@ -143,7 +144,7 @@ async function readForgeInput(
   // Authored content — a pull-request body, a review comment — reaches the
   // operation through a file so it never appears in this process's argv.
   const source =
-    options.dataFile !== undefined ? await readFile(options.dataFile, 'utf8') : options.data;
+    options.dataFile !== undefined ? await readDataFile(options.dataFile) : options.data;
   const supplied: unknown = source !== undefined ? JSON.parse(source) : {};
   if (typeof supplied !== 'object' || supplied === null || Array.isArray(supplied)) {
     throw new Error('--data must be a JSON object');

@@ -10,7 +10,13 @@ import {
   lostGateError,
   type GateAnswerOrigin,
 } from './answer-admission';
-import { answerRun, assertAnswerable, attentionAnswerFor, attentionSugarRequest } from './answer';
+import {
+  AttentionAnswerInvalidError,
+  answerRun,
+  assertAnswerable,
+  attentionAnswerFor,
+  attentionSugarRequest,
+} from './answer';
 import {
   approveWorkflow,
   assertApprovableContext,
@@ -32,13 +38,13 @@ export function assertRespondable(run: WorkflowRun, decision: string): ApprovalC
   assertDeclaredDecision(run, approval, decision);
   if (decision === 'approve') return approval;
   if (approval.type !== 'approval' && approval.type !== undefined) {
-    throw new Error(
+    throw new AttentionAnswerInvalidError(
       `Run ${run.id}'s gate ('${approval.type}') only accepts 'approve' or 'reject' — ` +
         `'${decision}' is not a valid response here.`
     );
   }
   if (approval.decisionsAuthored !== true) {
-    throw new Error(
+    throw new AttentionAnswerInvalidError(
       `Run ${run.id}'s gate only accepts 'approve' or 'reject' — '${decision}' is not one of its ` +
         'declared decisions. Declare `approval.decisions:` on the gate node to author a broader vocabulary.'
     );

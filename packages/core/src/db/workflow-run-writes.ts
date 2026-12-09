@@ -679,7 +679,7 @@ export async function deleteWorkflowRun(id: string): Promise<void> {
       const open = Number(asks.rows[0]?.open ?? 0);
       if (open > 0) {
         throw new WorkflowRunDeleteRefusedError(
-          `Cannot delete workflow run ${id}: it left ${String(open)} open ask(s) on its item. Answer or withdraw them first (archon workflow answer --withdraw <ref>); archon workflow attention lists their refs.`
+          `Cannot delete workflow run ${id}: it left ${String(open)} open ask(s) on its item. Answer or withdraw them first (archon workflow withdraw --ref <ref>); archon workflow attention lists their refs.`
         );
       }
       const waits = await query<{ open: number | string }>(
@@ -688,7 +688,7 @@ export async function deleteWorkflowRun(id: string): Promise<void> {
       );
       if (Number(waits.rows[0]?.open ?? 0) > 0) {
         throw new WorkflowRunDeleteRefusedError(
-          `Cannot delete workflow run ${id}: its item still waits for what it named (returns.waits). Withdraw the waits first (archon workflow answer --withdraw wait:${id}).`
+          `Cannot delete workflow run ${id}: its item still waits for what it named (returns.waits). Withdraw the waits first (archon workflow withdraw --ref wait:${id}).`
         );
       }
       const live = await query<{ id: string; status: string }>(

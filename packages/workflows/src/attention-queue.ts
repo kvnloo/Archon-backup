@@ -153,7 +153,7 @@ const startCheckoutSchema = z.string().nullable();
  * unreadable pause are always a run. A question may have none: then nothing is paused on
  * it, and its `ref` is all that names it.
  */
-export const attentionQueueItemSchema = z.discriminatedUnion('kind', [
+const attentionQueueItemKinds = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('attention'),
     ...itemBase,
@@ -346,6 +346,8 @@ export const attentionQueueItemSchema = z.discriminatedUnion('kind', [
     wakeWith: z.array(z.string()).min(1),
   }),
 ]);
+/** Named, so every API schema that holds an item refers to one component. */
+export const attentionQueueItemSchema = attentionQueueItemKinds.meta({ id: 'AttentionQueueItem' });
 export type AttentionQueueItem = z.infer<typeof attentionQueueItemSchema>;
 /** An item a run holds. */
 export type RunAttentionQueueItem = Exclude<

@@ -23,7 +23,7 @@ import {
   usageLimitNotAGateMessage,
   type GateAnswerOrigin,
 } from './answer-admission';
-import { answerRun, attentionSugarRequest } from './answer';
+import { AttentionAnswerInvalidError, answerRun, attentionSugarRequest } from './answer';
 import {
   answeredGate,
   answerOccurrence,
@@ -133,7 +133,7 @@ export function assertDeclaredDecision(
   if (declared === undefined) return;
   const declaredIds = declared.map(d => d.id);
   if (!declaredIds.includes(decision)) {
-    throw new Error(
+    throw new AttentionAnswerInvalidError(
       `Run ${run.id}'s gate does not declare decision '${decision}'. Declared decisions: ` +
         `${declaredIds.join(', ')}.`
     );

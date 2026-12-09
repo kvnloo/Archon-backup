@@ -2004,158 +2004,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/attention/answer': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Answer an attention queue item by its ref */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: {
-        content: {
-          'application/json': components['schemas']['AnswerAttentionItemBody'];
-        };
-      };
-      responses: {
-        /** @description Answered, or the item already had this answer */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['AttentionItemActionResponse'];
-          };
-        };
-        /** @description Bad request: the answer does not fit the item */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Error'];
-          };
-        };
-        /** @description Nothing the caller may answer has this ref */
-        404: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Error'];
-          };
-        };
-        /** @description The item is closed, moved, takes no answer, or was answered differently */
-        409: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Error'];
-          };
-        };
-        /** @description Server error */
-        500: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Error'];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/attention/withdraw': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Withdraw an ask, or the open waits, a completed run left, by its ref */
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: {
-        content: {
-          'application/json': components['schemas']['WithdrawAttentionItemBody'];
-        };
-      };
-      responses: {
-        /** @description Withdrawn, or already withdrawn */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['AttentionItemActionResponse'];
-          };
-        };
-        /** @description The ref names an item that cannot be withdrawn: only an ask, or the open waits, a completed run left can be */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Error'];
-          };
-        };
-        /** @description Nothing the caller may withdraw has this ref */
-        404: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Error'];
-          };
-        };
-        /** @description The ask was already answered or replaced, or the waits met or replaced */
-        409: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Error'];
-          };
-        };
-        /** @description Server error */
-        500: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'application/json': components['schemas']['Error'];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   '/api/runs/{runId}/attention': {
     parameters: {
       query?: never;
@@ -2280,6 +2128,232 @@ export interface paths {
           };
           content: {
             'application/json': components['schemas']['Error'];
+          };
+        };
+        /** @description Server error */
+        500: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['Error'];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/attention/item': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Read the open attention item a ref names */
+    get: {
+      parameters: {
+        query: {
+          ref: string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Done, or nothing changed because it already was */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['GetAttentionItemResponse'];
+          };
+        };
+        /** @description Bad request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['Error'];
+          };
+        };
+        /** @description Nothing the caller may see has this ref */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['AttentionRefusalError'];
+          };
+        };
+        /** @description The item closed, moved, takes no answer, or was answered differently */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['AttentionRefusalError'];
+          };
+        };
+        /** @description Server error */
+        500: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['Error'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/attention/answer': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Answer an attention queue item by its ref */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: {
+        content: {
+          'application/json': components['schemas']['AnswerAttentionItemBody'];
+        };
+      };
+      responses: {
+        /** @description Done, or nothing changed because it already was */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['AnswerAttentionItemResponse'];
+          };
+        };
+        /** @description The request does not fit the item */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['AttentionRefusalError'];
+          };
+        };
+        /** @description Nothing the caller may see has this ref */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['AttentionRefusalError'];
+          };
+        };
+        /** @description The item closed, moved, takes no answer, or was answered differently */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['AttentionRefusalError'];
+          };
+        };
+        /** @description Server error */
+        500: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['Error'];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/attention/withdraw': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Withdraw an ask, or the open waits, a completed run left, by its ref */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: {
+        content: {
+          'application/json': components['schemas']['WithdrawAttentionItemBody'];
+        };
+      };
+      responses: {
+        /** @description Done, or nothing changed because it already was */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['WithdrawAttentionItemResponse'];
+          };
+        };
+        /** @description Bad request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['Error'];
+          };
+        };
+        /** @description Nothing the caller may see has this ref */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['AttentionRefusalError'];
+          };
+        };
+        /** @description The item closed, moved, takes no answer, or was answered differently */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['AttentionRefusalError'];
           };
         };
         /** @description Server error */
@@ -8689,619 +8763,8 @@ export interface components {
             };
           }[];
         };
-    AttentionItemActionResponse: {
-      ref: string;
-      /** @enum {string} */
-      action: 'answer' | 'withdraw';
-      unchanged: boolean;
-      settled?: boolean;
-      /** @enum {boolean} */
-      nothingStarted?: true;
-      runId?: string;
-      continues?: boolean;
-      cancelled?: boolean;
-    };
-    AnswerAttentionItemBody: {
-      ref: string;
-      choose?: string[];
-      /** @enum {boolean} */
-      recommended?: true;
-      text?: string;
-    };
-    WithdrawAttentionItemBody: {
-      ref: string;
-    };
     AttentionQueueItemResponse: {
-      item:
-        | {
-            /** @enum {string} */
-            kind: 'attention';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run?: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-              occurrence: string;
-            };
-            message: string;
-            /** @enum {string} */
-            form: 'message' | 'approval' | 'select' | 'multi_select';
-            options: {
-              id: string;
-              label?: string;
-              does?: string;
-              value?: unknown;
-              cost?: string;
-            }[];
-            /** @enum {boolean} */
-            other?: true;
-            recommendation?: {
-              option: string;
-              why: string;
-              /** @enum {string} */
-              confidence?: 'low' | 'medium' | 'high';
-            };
-            noRecommendation?: string;
-            context?: string;
-            artifacts?: {
-              /** @enum {string} */
-              type: 'archon_artifact';
-              run_id: string;
-              path: string;
-            }[];
-            askedIn?: {
-              runId: string;
-              workflow: string;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'awaiting_response';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-              occurrence: string;
-            };
-            message: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'usage_limit';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-            };
-            /** Format: date-time */
-            resetAt: string;
-            provider?: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'stalled';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-            };
-            provider?: string;
-            /** Format: date-time */
-            quietSince: string;
-            calls: {
-              toolCallId: string;
-              name: string;
-              title?: string;
-              /** Format: date-time */
-              startedAt: string;
-              /** Format: date-time */
-              lastProgressAt: string;
-            }[];
-          }
-        | {
-            /** @enum {string} */
-            kind: 'unreadable';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-            };
-            /** @enum {string} */
-            reason:
-              | 'malformed_tool_call_attention'
-              | 'malformed_gate'
-              | 'unrecognized_gate_type'
-              | 'child_pointer_missing'
-              | 'child_run_missing'
-              | 'child_chain_too_deep'
-              | 'source_release_not_continued'
-              | 'continuation_given_up';
-            detail: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'owner_lost';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-            };
-            /** @enum {string} */
-            observedStatus: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled' | 'paused';
-            start?: {
-              requestId: string;
-              hostId: string;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'overdue_wait';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            waitingIn: {
-              runId: string;
-              workflow: string;
-            };
-            waits: {
-              event: string;
-              about: string;
-            }[];
-            /** Format: date-time */
-            deadline: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'stopped';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            stoppedIn: {
-              runId: string;
-              workflow: string;
-              outcome: string | null;
-            };
-            summary: string | null;
-            limit?: {
-              name: string;
-              starts: number;
-              granted: number;
-              used: number;
-              bindingId: string;
-              workflow: string;
-            };
-            refused?: {
-              receiptId: string;
-              bindingId: string;
-              workflow: string;
-              /** @enum {string} */
-              reason:
-                | 'checkout_refused'
-                | 'inputs_unmapped'
-                | 'link_refused'
-                | 'no_default_provider'
-                | 'file_setting_missing'
-                | 'run_as_user_failed'
-                | 'run_configuration_failed'
-                | 'launch_preparation_failed';
-              refusedAt: string;
-              fileSetting?: {
-                setting: string;
-                path: string;
-                /** @enum {string} */
-                origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
-              };
-            }[];
-            failed?: {
-              error: string | null;
-              outcomeUnknown?: string[];
-            };
-            /** @enum {boolean} */
-            cancelled?: true;
-            checkout: string | null;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'run_failed';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            failedIn: {
-              runId: string;
-              workflow: string;
-            };
-            failed: {
-              error: string | null;
-              outcomeUnknown?: string[];
-            };
-            checkout: string | null;
-            /** @enum {string} */
-            restart: 'record' | 'binding';
-            resumable: boolean;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'refused_start';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            start: {
-              receiptId: string;
-              bindingId: string;
-              hostId: string | null;
-              workflow: string | null;
-              itemKey: string;
-              reason: string;
-              limit?: {
-                name: string;
-                starts: number;
-                granted: number;
-                used: number;
-                bindingId: string;
-                workflow: string;
-              };
-              fileSetting?: {
-                setting: string;
-                path: string;
-                /** @enum {string} */
-                origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
-              };
-              checkoutHeld?: {
-                runId: string;
-                /** @enum {string} */
-                waitingFor?: 'preparation' | 'capacity' | 'asks' | 'waits';
-                itemKey?: string;
-                requestId?: string;
-              };
-              reasonText: string;
-              causedBy?: {
-                runId: string;
-                workflow: string;
-              };
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'preparation_lost';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            start: {
-              receiptId: string;
-              bindingId: string;
-              hostId: string | null;
-              workflow: string | null;
-              itemKey: string | null;
-              ownerId: string;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'unreadable_start';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            start: {
-              requestId: string;
-              resource: string;
-              hostId: string;
-              behind: number;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'no_waker';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            continuations: {
-              runId: string;
-              workflow: string;
-              project: {
-                key: string;
-                codebaseId: string | null;
-                name: string;
-              } | null;
-            }[];
-            lastPass: string | null;
-            wakeWith: string[];
-          }
-        | unknown;
+      item: components['schemas']['AttentionQueueItem'];
     };
     LabelAttentionResponse: {
       runId: string;
@@ -9317,6 +8780,116 @@ export interface components {
         [key: string]: string;
       };
       unset?: string[];
+    };
+    GetAttentionItemResponse: {
+      item: components['schemas']['AttentionQueueItem'];
+    };
+    AttentionRefusalError: {
+      error: string;
+      refusal: components['schemas']['AttentionRefusal'];
+    };
+    AttentionRefusal:
+      | {
+          /** @enum {string} */
+          code: 'unknown_ref';
+          message: string;
+        }
+      | {
+          /** @enum {string} */
+          code: 'item_closed';
+          message: string;
+          /** @enum {string} */
+          closedAs?: 'answered' | 'withdrawn' | 'replaced' | 'met';
+        }
+      | {
+          /** @enum {string} */
+          code: 'item_moved';
+          message: string;
+          movedTo: string;
+        }
+      | {
+          /** @enum {string} */
+          code: 'takes_no_answer';
+          message: string;
+          item: components['schemas']['AttentionQueueItem'];
+        }
+      | {
+          /** @enum {string} */
+          code: 'not_withdrawable';
+          message: string;
+        }
+      | {
+          /** @enum {string} */
+          code: 'already_answered';
+          message: string;
+        }
+      | {
+          /** @enum {string} */
+          code: 'answer_invalid';
+          message: string;
+        };
+    AnswerAttentionItemResponse: {
+      ref: string;
+      unchanged: boolean;
+      item: components['schemas']['AttentionQueueItem'];
+      settled?: boolean;
+      /** @enum {boolean} */
+      nothingStarted?: true;
+      starts: {
+        receiptId: string;
+        /** @enum {string} */
+        outcome: 'matched' | 'unmatched' | 'unsupported' | 'malformed';
+        reason?: string;
+        bindings: {
+          bindingId: string;
+          hostId: string | null;
+          workflow: string | null;
+          /** @enum {string} */
+          status: 'pending' | 'preparing' | 'failed' | 'rejected' | 'unmatched' | 'complete';
+          error: string | null;
+        }[];
+        unread?: string;
+      }[];
+      /** @enum {string} */
+      action: 'answer';
+      runId?: string;
+      continues?: boolean;
+      cancelled?: boolean;
+    };
+    AnswerAttentionItemBody: {
+      ref: string;
+      choose?: string[];
+      /** @enum {boolean} */
+      recommended?: true;
+      text?: string;
+    };
+    WithdrawAttentionItemResponse: {
+      ref: string;
+      unchanged: boolean;
+      item: components['schemas']['AttentionQueueItem'];
+      settled?: boolean;
+      /** @enum {boolean} */
+      nothingStarted?: true;
+      starts: {
+        receiptId: string;
+        /** @enum {string} */
+        outcome: 'matched' | 'unmatched' | 'unsupported' | 'malformed';
+        reason?: string;
+        bindings: {
+          bindingId: string;
+          hostId: string | null;
+          workflow: string | null;
+          /** @enum {string} */
+          status: 'pending' | 'preparing' | 'failed' | 'rejected' | 'unmatched' | 'complete';
+          error: string | null;
+        }[];
+        unread?: string;
+      }[];
+      /** @enum {string} */
+      action: 'withdraw';
+    };
+    WithdrawAttentionItemBody: {
+      ref: string;
     };
     ItemRead: {
       item: {
@@ -9669,596 +9242,7 @@ export interface components {
         deadline: string;
         overdue: boolean;
       }[];
-      questions: (
-        | {
-            /** @enum {string} */
-            kind: 'attention';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run?: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-              occurrence: string;
-            };
-            message: string;
-            /** @enum {string} */
-            form: 'message' | 'approval' | 'select' | 'multi_select';
-            options: {
-              id: string;
-              label?: string;
-              does?: string;
-              value?: unknown;
-              cost?: string;
-            }[];
-            /** @enum {boolean} */
-            other?: true;
-            recommendation?: {
-              option: string;
-              why: string;
-              /** @enum {string} */
-              confidence?: 'low' | 'medium' | 'high';
-            };
-            noRecommendation?: string;
-            context?: string;
-            artifacts?: {
-              /** @enum {string} */
-              type: 'archon_artifact';
-              run_id: string;
-              path: string;
-            }[];
-            askedIn?: {
-              runId: string;
-              workflow: string;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'awaiting_response';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-              occurrence: string;
-            };
-            message: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'usage_limit';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-            };
-            /** Format: date-time */
-            resetAt: string;
-            provider?: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'stalled';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-            };
-            provider?: string;
-            /** Format: date-time */
-            quietSince: string;
-            calls: {
-              toolCallId: string;
-              name: string;
-              title?: string;
-              /** Format: date-time */
-              startedAt: string;
-              /** Format: date-time */
-              lastProgressAt: string;
-            }[];
-          }
-        | {
-            /** @enum {string} */
-            kind: 'unreadable';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-            };
-            /** @enum {string} */
-            reason:
-              | 'malformed_tool_call_attention'
-              | 'malformed_gate'
-              | 'unrecognized_gate_type'
-              | 'child_pointer_missing'
-              | 'child_run_missing'
-              | 'child_chain_too_deep'
-              | 'source_release_not_continued'
-              | 'continuation_given_up';
-            detail: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'owner_lost';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-            };
-            /** @enum {string} */
-            observedStatus: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled' | 'paused';
-            start?: {
-              requestId: string;
-              hostId: string;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'overdue_wait';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            waitingIn: {
-              runId: string;
-              workflow: string;
-            };
-            waits: {
-              event: string;
-              about: string;
-            }[];
-            /** Format: date-time */
-            deadline: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'stopped';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            stoppedIn: {
-              runId: string;
-              workflow: string;
-              outcome: string | null;
-            };
-            summary: string | null;
-            limit?: {
-              name: string;
-              starts: number;
-              granted: number;
-              used: number;
-              bindingId: string;
-              workflow: string;
-            };
-            refused?: {
-              receiptId: string;
-              bindingId: string;
-              workflow: string;
-              /** @enum {string} */
-              reason:
-                | 'checkout_refused'
-                | 'inputs_unmapped'
-                | 'link_refused'
-                | 'no_default_provider'
-                | 'file_setting_missing'
-                | 'run_as_user_failed'
-                | 'run_configuration_failed'
-                | 'launch_preparation_failed';
-              refusedAt: string;
-              fileSetting?: {
-                setting: string;
-                path: string;
-                /** @enum {string} */
-                origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
-              };
-            }[];
-            failed?: {
-              error: string | null;
-              outcomeUnknown?: string[];
-            };
-            /** @enum {boolean} */
-            cancelled?: true;
-            checkout: string | null;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'run_failed';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            failedIn: {
-              runId: string;
-              workflow: string;
-            };
-            failed: {
-              error: string | null;
-              outcomeUnknown?: string[];
-            };
-            checkout: string | null;
-            /** @enum {string} */
-            restart: 'record' | 'binding';
-            resumable: boolean;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'refused_start';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            start: {
-              receiptId: string;
-              bindingId: string;
-              hostId: string | null;
-              workflow: string | null;
-              itemKey: string;
-              reason: string;
-              limit?: {
-                name: string;
-                starts: number;
-                granted: number;
-                used: number;
-                bindingId: string;
-                workflow: string;
-              };
-              fileSetting?: {
-                setting: string;
-                path: string;
-                /** @enum {string} */
-                origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
-              };
-              checkoutHeld?: {
-                runId: string;
-                /** @enum {string} */
-                waitingFor?: 'preparation' | 'capacity' | 'asks' | 'waits';
-                itemKey?: string;
-                requestId?: string;
-              };
-              reasonText: string;
-              causedBy?: {
-                runId: string;
-                workflow: string;
-              };
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'preparation_lost';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            start: {
-              receiptId: string;
-              bindingId: string;
-              hostId: string | null;
-              workflow: string | null;
-              itemKey: string | null;
-              ownerId: string;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'unreadable_start';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            start: {
-              requestId: string;
-              resource: string;
-              hostId: string;
-              behind: number;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'no_waker';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            continuations: {
-              runId: string;
-              workflow: string;
-              project: {
-                key: string;
-                codebaseId: string | null;
-                name: string;
-              } | null;
-            }[];
-            lastPass: string | null;
-            wakeWith: string[];
-          }
-      )[];
+      questions: components['schemas']['AttentionQueueItem'][];
       answers: (
         | {
             /** @enum {string} */
@@ -11067,596 +10051,7 @@ export interface components {
         deadline: string;
         overdue: boolean;
       }[];
-      questions: (
-        | {
-            /** @enum {string} */
-            kind: 'attention';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run?: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-              occurrence: string;
-            };
-            message: string;
-            /** @enum {string} */
-            form: 'message' | 'approval' | 'select' | 'multi_select';
-            options: {
-              id: string;
-              label?: string;
-              does?: string;
-              value?: unknown;
-              cost?: string;
-            }[];
-            /** @enum {boolean} */
-            other?: true;
-            recommendation?: {
-              option: string;
-              why: string;
-              /** @enum {string} */
-              confidence?: 'low' | 'medium' | 'high';
-            };
-            noRecommendation?: string;
-            context?: string;
-            artifacts?: {
-              /** @enum {string} */
-              type: 'archon_artifact';
-              run_id: string;
-              path: string;
-            }[];
-            askedIn?: {
-              runId: string;
-              workflow: string;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'awaiting_response';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-              occurrence: string;
-            };
-            message: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'usage_limit';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-            };
-            /** Format: date-time */
-            resetAt: string;
-            provider?: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'stalled';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-              node: string;
-            };
-            provider?: string;
-            /** Format: date-time */
-            quietSince: string;
-            calls: {
-              toolCallId: string;
-              name: string;
-              title?: string;
-              /** Format: date-time */
-              startedAt: string;
-              /** Format: date-time */
-              lastProgressAt: string;
-            }[];
-          }
-        | {
-            /** @enum {string} */
-            kind: 'unreadable';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-            };
-            /** @enum {string} */
-            reason:
-              | 'malformed_tool_call_attention'
-              | 'malformed_gate'
-              | 'unrecognized_gate_type'
-              | 'child_pointer_missing'
-              | 'child_run_missing'
-              | 'child_chain_too_deep'
-              | 'source_release_not_continued'
-              | 'continuation_given_up';
-            detail: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'owner_lost';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            run: {
-              id: string;
-              workflow: string;
-              parentRunId: string | null;
-              fanOut: {
-                parentRunId: string;
-                nodeId: string;
-                index: number;
-              } | null;
-              context: {
-                artifactsDir: string | null;
-                transcript: string | null;
-                workingPath: string | null;
-                branch: string | null;
-              };
-            };
-            /** @enum {string} */
-            observedStatus: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled' | 'paused';
-            start?: {
-              requestId: string;
-              hostId: string;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'overdue_wait';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            waitingIn: {
-              runId: string;
-              workflow: string;
-            };
-            waits: {
-              event: string;
-              about: string;
-            }[];
-            /** Format: date-time */
-            deadline: string;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'stopped';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            stoppedIn: {
-              runId: string;
-              workflow: string;
-              outcome: string | null;
-            };
-            summary: string | null;
-            limit?: {
-              name: string;
-              starts: number;
-              granted: number;
-              used: number;
-              bindingId: string;
-              workflow: string;
-            };
-            refused?: {
-              receiptId: string;
-              bindingId: string;
-              workflow: string;
-              /** @enum {string} */
-              reason:
-                | 'checkout_refused'
-                | 'inputs_unmapped'
-                | 'link_refused'
-                | 'no_default_provider'
-                | 'file_setting_missing'
-                | 'run_as_user_failed'
-                | 'run_configuration_failed'
-                | 'launch_preparation_failed';
-              refusedAt: string;
-              fileSetting?: {
-                setting: string;
-                path: string;
-                /** @enum {string} */
-                origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
-              };
-            }[];
-            failed?: {
-              error: string | null;
-              outcomeUnknown?: string[];
-            };
-            /** @enum {boolean} */
-            cancelled?: true;
-            checkout: string | null;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'run_failed';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            failedIn: {
-              runId: string;
-              workflow: string;
-            };
-            failed: {
-              error: string | null;
-              outcomeUnknown?: string[];
-            };
-            checkout: string | null;
-            /** @enum {string} */
-            restart: 'record' | 'binding';
-            resumable: boolean;
-          }
-        | {
-            /** @enum {string} */
-            kind: 'refused_start';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            start: {
-              receiptId: string;
-              bindingId: string;
-              hostId: string | null;
-              workflow: string | null;
-              itemKey: string;
-              reason: string;
-              limit?: {
-                name: string;
-                starts: number;
-                granted: number;
-                used: number;
-                bindingId: string;
-                workflow: string;
-              };
-              fileSetting?: {
-                setting: string;
-                path: string;
-                /** @enum {string} */
-                origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
-              };
-              checkoutHeld?: {
-                runId: string;
-                /** @enum {string} */
-                waitingFor?: 'preparation' | 'capacity' | 'asks' | 'waits';
-                itemKey?: string;
-                requestId?: string;
-              };
-              reasonText: string;
-              causedBy?: {
-                runId: string;
-                workflow: string;
-              };
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'preparation_lost';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            start: {
-              receiptId: string;
-              bindingId: string;
-              hostId: string | null;
-              workflow: string | null;
-              itemKey: string | null;
-              ownerId: string;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'unreadable_start';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            start: {
-              requestId: string;
-              resource: string;
-              hostId: string;
-              behind: number;
-            };
-          }
-        | {
-            /** @enum {string} */
-            kind: 'no_waker';
-            ref: string;
-            project: {
-              key: string;
-              codebaseId: string | null;
-              name: string;
-            } | null;
-            item?: {
-              id: string;
-              projectKey: string;
-              key: string;
-              title?: string | null;
-            };
-            priority: boolean;
-            revision: number;
-            labels: {
-              [key: string]: string;
-            };
-            /** Format: date-time */
-            pausedAt: string | null;
-            continuations: {
-              runId: string;
-              workflow: string;
-              project: {
-                key: string;
-                codebaseId: string | null;
-                name: string;
-              } | null;
-            }[];
-            lastPass: string | null;
-            wakeWith: string[];
-          }
-      )[];
+      questions: components['schemas']['AttentionQueueItem'][];
       answers: (
         | {
             /** @enum {string} */
@@ -12126,601 +10521,7 @@ export interface components {
           } | null;
           workflow: string | null;
           parentRunId: string | null;
-          item:
-            | {
-                /** @enum {string} */
-                kind: 'attention';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                run?: {
-                  id: string;
-                  workflow: string;
-                  parentRunId: string | null;
-                  fanOut: {
-                    parentRunId: string;
-                    nodeId: string;
-                    index: number;
-                  } | null;
-                  context: {
-                    artifactsDir: string | null;
-                    transcript: string | null;
-                    workingPath: string | null;
-                    branch: string | null;
-                  };
-                  node: string;
-                  occurrence: string;
-                };
-                message: string;
-                /** @enum {string} */
-                form: 'message' | 'approval' | 'select' | 'multi_select';
-                options: {
-                  id: string;
-                  label?: string;
-                  does?: string;
-                  value?: unknown;
-                  cost?: string;
-                }[];
-                /** @enum {boolean} */
-                other?: true;
-                recommendation?: {
-                  option: string;
-                  why: string;
-                  /** @enum {string} */
-                  confidence?: 'low' | 'medium' | 'high';
-                };
-                noRecommendation?: string;
-                context?: string;
-                artifacts?: {
-                  /** @enum {string} */
-                  type: 'archon_artifact';
-                  run_id: string;
-                  path: string;
-                }[];
-                askedIn?: {
-                  runId: string;
-                  workflow: string;
-                };
-              }
-            | {
-                /** @enum {string} */
-                kind: 'awaiting_response';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                run: {
-                  id: string;
-                  workflow: string;
-                  parentRunId: string | null;
-                  fanOut: {
-                    parentRunId: string;
-                    nodeId: string;
-                    index: number;
-                  } | null;
-                  context: {
-                    artifactsDir: string | null;
-                    transcript: string | null;
-                    workingPath: string | null;
-                    branch: string | null;
-                  };
-                  node: string;
-                  occurrence: string;
-                };
-                message: string;
-              }
-            | {
-                /** @enum {string} */
-                kind: 'usage_limit';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                run: {
-                  id: string;
-                  workflow: string;
-                  parentRunId: string | null;
-                  fanOut: {
-                    parentRunId: string;
-                    nodeId: string;
-                    index: number;
-                  } | null;
-                  context: {
-                    artifactsDir: string | null;
-                    transcript: string | null;
-                    workingPath: string | null;
-                    branch: string | null;
-                  };
-                  node: string;
-                };
-                /** Format: date-time */
-                resetAt: string;
-                provider?: string;
-              }
-            | {
-                /** @enum {string} */
-                kind: 'stalled';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                run: {
-                  id: string;
-                  workflow: string;
-                  parentRunId: string | null;
-                  fanOut: {
-                    parentRunId: string;
-                    nodeId: string;
-                    index: number;
-                  } | null;
-                  context: {
-                    artifactsDir: string | null;
-                    transcript: string | null;
-                    workingPath: string | null;
-                    branch: string | null;
-                  };
-                  node: string;
-                };
-                provider?: string;
-                /** Format: date-time */
-                quietSince: string;
-                calls: {
-                  toolCallId: string;
-                  name: string;
-                  title?: string;
-                  /** Format: date-time */
-                  startedAt: string;
-                  /** Format: date-time */
-                  lastProgressAt: string;
-                }[];
-              }
-            | {
-                /** @enum {string} */
-                kind: 'unreadable';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                run: {
-                  id: string;
-                  workflow: string;
-                  parentRunId: string | null;
-                  fanOut: {
-                    parentRunId: string;
-                    nodeId: string;
-                    index: number;
-                  } | null;
-                  context: {
-                    artifactsDir: string | null;
-                    transcript: string | null;
-                    workingPath: string | null;
-                    branch: string | null;
-                  };
-                };
-                /** @enum {string} */
-                reason:
-                  | 'malformed_tool_call_attention'
-                  | 'malformed_gate'
-                  | 'unrecognized_gate_type'
-                  | 'child_pointer_missing'
-                  | 'child_run_missing'
-                  | 'child_chain_too_deep'
-                  | 'source_release_not_continued'
-                  | 'continuation_given_up';
-                detail: string;
-              }
-            | {
-                /** @enum {string} */
-                kind: 'owner_lost';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                run: {
-                  id: string;
-                  workflow: string;
-                  parentRunId: string | null;
-                  fanOut: {
-                    parentRunId: string;
-                    nodeId: string;
-                    index: number;
-                  } | null;
-                  context: {
-                    artifactsDir: string | null;
-                    transcript: string | null;
-                    workingPath: string | null;
-                    branch: string | null;
-                  };
-                };
-                /** @enum {string} */
-                observedStatus:
-                  | 'pending'
-                  | 'running'
-                  | 'completed'
-                  | 'failed'
-                  | 'cancelled'
-                  | 'paused';
-                start?: {
-                  requestId: string;
-                  hostId: string;
-                };
-              }
-            | {
-                /** @enum {string} */
-                kind: 'overdue_wait';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                waitingIn: {
-                  runId: string;
-                  workflow: string;
-                };
-                waits: {
-                  event: string;
-                  about: string;
-                }[];
-                /** Format: date-time */
-                deadline: string;
-              }
-            | {
-                /** @enum {string} */
-                kind: 'stopped';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                stoppedIn: {
-                  runId: string;
-                  workflow: string;
-                  outcome: string | null;
-                };
-                summary: string | null;
-                limit?: {
-                  name: string;
-                  starts: number;
-                  granted: number;
-                  used: number;
-                  bindingId: string;
-                  workflow: string;
-                };
-                refused?: {
-                  receiptId: string;
-                  bindingId: string;
-                  workflow: string;
-                  /** @enum {string} */
-                  reason:
-                    | 'checkout_refused'
-                    | 'inputs_unmapped'
-                    | 'link_refused'
-                    | 'no_default_provider'
-                    | 'file_setting_missing'
-                    | 'run_as_user_failed'
-                    | 'run_configuration_failed'
-                    | 'launch_preparation_failed';
-                  refusedAt: string;
-                  fileSetting?: {
-                    setting: string;
-                    path: string;
-                    /** @enum {string} */
-                    origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
-                  };
-                }[];
-                failed?: {
-                  error: string | null;
-                  outcomeUnknown?: string[];
-                };
-                /** @enum {boolean} */
-                cancelled?: true;
-                checkout: string | null;
-              }
-            | {
-                /** @enum {string} */
-                kind: 'run_failed';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                failedIn: {
-                  runId: string;
-                  workflow: string;
-                };
-                failed: {
-                  error: string | null;
-                  outcomeUnknown?: string[];
-                };
-                checkout: string | null;
-                /** @enum {string} */
-                restart: 'record' | 'binding';
-                resumable: boolean;
-              }
-            | {
-                /** @enum {string} */
-                kind: 'refused_start';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                start: {
-                  receiptId: string;
-                  bindingId: string;
-                  hostId: string | null;
-                  workflow: string | null;
-                  itemKey: string;
-                  reason: string;
-                  limit?: {
-                    name: string;
-                    starts: number;
-                    granted: number;
-                    used: number;
-                    bindingId: string;
-                    workflow: string;
-                  };
-                  fileSetting?: {
-                    setting: string;
-                    path: string;
-                    /** @enum {string} */
-                    origin: 'supplied' | 'project' | 'workflow_default' | 'pack_default';
-                  };
-                  checkoutHeld?: {
-                    runId: string;
-                    /** @enum {string} */
-                    waitingFor?: 'preparation' | 'capacity' | 'asks' | 'waits';
-                    itemKey?: string;
-                    requestId?: string;
-                  };
-                  reasonText: string;
-                  causedBy?: {
-                    runId: string;
-                    workflow: string;
-                  };
-                };
-              }
-            | {
-                /** @enum {string} */
-                kind: 'preparation_lost';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                start: {
-                  receiptId: string;
-                  bindingId: string;
-                  hostId: string | null;
-                  workflow: string | null;
-                  itemKey: string | null;
-                  ownerId: string;
-                };
-              }
-            | {
-                /** @enum {string} */
-                kind: 'unreadable_start';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                start: {
-                  requestId: string;
-                  resource: string;
-                  hostId: string;
-                  behind: number;
-                };
-              }
-            | {
-                /** @enum {string} */
-                kind: 'no_waker';
-                ref: string;
-                project: {
-                  key: string;
-                  codebaseId: string | null;
-                  name: string;
-                } | null;
-                item?: {
-                  id: string;
-                  projectKey: string;
-                  key: string;
-                  title?: string | null;
-                };
-                priority: boolean;
-                revision: number;
-                labels: {
-                  [key: string]: string;
-                };
-                /** Format: date-time */
-                pausedAt: string | null;
-                continuations: {
-                  runId: string;
-                  workflow: string;
-                  project: {
-                    key: string;
-                    codebaseId: string | null;
-                    name: string;
-                  } | null;
-                }[];
-                lastPass: string | null;
-                wakeWith: string[];
-              };
+          item: components['schemas']['AttentionQueueItem'];
         }
       | (
           | {
