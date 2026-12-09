@@ -71,6 +71,7 @@ export function attentionWatchReader(
           case 'preparation_lost':
           case 'unreadable_start':
           case 'no_waker':
+          case 'unread_trigger_files':
           case 'usage_limit':
           case 'stalled':
             shown.add(line.item.ref);

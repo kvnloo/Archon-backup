@@ -18,8 +18,8 @@
  * the repository and removes the files of bindings it dropped (`pack-apply`). A fire-only
  * file is what a run or an operator passes to `archon trigger fire`.
  *
- * One invalid run-ended or asks-settled file in the triggers directory fails item runs on
- * the whole install, so every such file is checked as `archon trigger check` checks it
+ * A run-ended or asks-settled file with a problem refuses its own starts once it is in the
+ * triggers directory, so every such file is checked as `archon trigger check` checks it
  * before anything is written.
  */
 import { createHash } from 'node:crypto';
@@ -502,9 +502,8 @@ function copyLines(
 
 /**
  * Check every run-ended file as `archon trigger check` checks it before any is written: a
- * file that fails a run's preflight would fail every item run of its ended workflow once the
- * operator copies it into the triggers directory, and one that never starts or loops is
- * refused with it.
+ * file with a problem would refuse every start it makes once the operator copies it into the
+ * triggers directory, and one that never starts or loops is refused with it.
  */
 async function assertRunEndedChecks(
   ended: readonly { id: string; check: RunEndedBinding }[]
@@ -755,6 +754,12 @@ function graphText(graph: PackGraph, source: string, explicitSource: boolean): s
       '',
       'Workflows that failed to load (a stage among them is missing above):',
       ...graph.discoveryErrors.map(e => `  ${e.filename}: ${e.error}`)
+    );
+  if (graph.unreadTriggerFiles.length > 0)
+    lines.push(
+      '',
+      'Trigger files that do not read (each starts nothing; an arrow among them may be missing above):',
+      ...graph.unreadTriggerFiles.flatMap(f => [`  ${f.file}: ${f.reason}`, `    fix: ${f.fix}`])
     );
   return lines.join('\n');
 }
