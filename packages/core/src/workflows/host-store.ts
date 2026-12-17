@@ -2,11 +2,7 @@ import type { RunDoorbell } from '../services/run-attention-watch';
 import type { IIsolationStore, IsolationEnvironmentRow } from '@archon/isolation';
 import type { Codebase, CreateCodebaseInput, UpdateCodebaseInput } from '../schemas/codebase';
 import type { User, IdentityPlatform } from '../schemas/user';
-import type {
-  Conversation,
-  ConversationCheckout,
-  UpdateConversationInput,
-} from '../schemas/conversation';
+import type { Conversation, ConversationCheckout } from '../schemas/conversation';
 import type { MessageRow } from '../schemas/message';
 import type { IWorkflowEngine } from '@archon/workflows/engine-port';
 import type { WorkflowOperations } from '../operations/workflow-operations';
@@ -49,7 +45,6 @@ export interface IWorkflowHostStore {
   };
   conversations: {
     getConversationById(id: string): Promise<Conversation | null>;
-    updateConversation(id: string, updates: UpdateConversationInput): Promise<void>;
     /** Bind a checkout only while the conversation is on `project`; false when it is not. */
     bindConversationCheckout(
       id: string,

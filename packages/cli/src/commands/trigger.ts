@@ -8,6 +8,7 @@ import {
   findOrRegisterCodebase,
   startAdmittedResourceStart,
 } from '@archon/core/workflows/resource-start-host';
+import { deliverSettled, type Delivered } from '@archon/core/workflows/run-settled-delivery';
 import { type BindingSource, firedSource } from '@archon/core/workflows/trigger-files';
 import { checkoutHeldText } from '@archon/workflows/attention-text';
 import { retryCommand } from '@archon/workflows/trigger-commands';
@@ -405,14 +406,15 @@ async function triggerExecute(
     await claimDetachedRunProcessOwner();
   }
   const { deps } = host;
-  const result = await startAdmittedResourceStart({
+  let delivered: Delivered | undefined;
+  const settled = startAdmittedResourceStart({
     requestId: args[0],
     hostId: options.host,
     host,
     // The CLI's own drain prints to the terminal and keeps the run's messages in the
     // conversation it names, whatever platform that conversation is on.
     createDelivery: async (run, conversationId) => {
-      const conversationDbId = run.conversation_id;
+      const conversationDbId = run.conversation_id ?? run.parent_conversation_id;
       const platform = new CLIAdapter({
         recordMessage: conversationDbId
           ? async (_id, message, metadata): Promise<void> => {
@@ -425,6 +427,12 @@ async function triggerExecute(
             }
           : undefined,
       });
+      if (conversationDbId) {
+        delivered = {
+          run,
+          destination: { platform, resultConversationId: conversationId },
+        };
+      }
       return { platform, conversationId, run };
     },
     guardOwnedRun: owned =>
@@ -436,6 +444,7 @@ async function triggerExecute(
       }),
     ...(detachedProcessOwner ? { detachedProcessPid: process.pid } : {}),
   });
+  const result = await deliverSettled(deps.store, settled, () => delivered);
   if (!result.success) throw new Error(`Run ${args[0]} did not complete: ${result.error}`);
 }
 
